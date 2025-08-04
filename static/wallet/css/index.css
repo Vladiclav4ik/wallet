@@ -1,0 +1,204 @@
+.qwe{
+    width: 100%;
+}
+
+button{
+    height: 60px;
+    width: 100px;
+}
+
+label{
+    font-weight: normal;
+    margin-top: 10px;
+}
+
+select{
+    margin-top: 10px;
+}
+
+textarea{
+    margin-top: 10px;
+}
+
+input{
+    margin-top: 10px;
+}
+
+.ind{
+    position: absolute;
+    display: grid;
+    top: 5%;
+    left: 27%;
+    gap: 25%;
+}
+
+.btn-index{
+    float: left;
+    top: 5%;
+    width: 170px;
+    height: 75px;
+}
+
+.chart{
+    position: absolute;
+    display: flex;
+    top: 5%;
+    right: 22.5%;
+    weight: 700px;
+}
+
+#spend{
+    margin-left: 23%;
+}
+
+.money-container {
+    border-radius: 10px;
+    position: absolute;
+    top: 35%;
+    left: 31.5%;
+    transform: translate(-50%, -50%);
+    background-color: #fff;
+    border: 2px solid #ccc;
+    border-color: #56B4D3;
+    box-shadow: 0 0 5px #56B4D3;
+    padding: 10px;
+    font-size: 20px;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+/* Общий стиль для диалоговых окон */
+dialog {
+    border-radius: 10px;
+    position: fixed;
+    top: 40%;
+    left: 35%;
+    transform: translate(-50%, -50%);
+    background-color: #cfcfcfe1;
+    border: 1px solid #ccc;
+    padding: 20px;
+}
+textarea {
+  resize: none;
+}
+/* Стиль для кнопок внутри диалоговых окон */
+dialog button {
+    margin-top: 15px;
+    display: sticky;
+    outline: none;
+    color: black;
+    box-shadow: 0 0 0 0;
+    width: 170px;
+    height: 60px;
+    line-height: 46px;
+    background-color: #56B4D3;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.4s ease-in-out;
+    transition: transform .4s ease;
+}
+
+dialog button:hover {
+    background-color: #3b7a8f;
+    text-decoration: none;
+    transform: scale(1.05);
+}
+/* Стиль для таблицы внутри диалоговых окон */
+dialog table {
+    margin-top: 10px;
+    width: 100%;
+    border-collapse: collapse;
+}
+/* Стиль для заголовка таблицы */
+dialog th {
+    padding: 8px;
+}
+/* Стиль для ячеек таблицы */
+dialog td {
+    padding: 8px;
+}
+/* Стиль для полей формы внутри таблицы */
+dialog table input,
+dialog table select,
+dialog table textarea {
+    width: 100%;
+    padding: 4px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+/* Стиль для фокусировки на элементе формы */
+dialog table input:focus,
+dialog table select:focus,
+dialog table textarea:focus {
+    outline: none; /* Убираем стандартную обводку */
+    border-color: #56B4D3; /* Изменяем цвет рамки при фокусировке */
+    box-shadow: 0 0 5px #56B4D3; /* Добавляем тень при фокусировке */
+}
+
+/* Стиль для кнопки "Закрыть" в диалоговом окне "spending" */
+#spending .exit {
+    float: left;
+}
+
+/* Стиль для кнопки "Добавить" в диалоговом окне "spending" */
+#spending .sub {
+    float: right;
+}
+
+/* Стиль для кнопки "Закрыть" в диалоговом окне "earning" */
+#earning .exit {
+    float: left;
+}
+
+/* Стиль для кнопки "Добавить" в диалоговом окне "earning" */
+#earning .sub {
+    float: right;
+}
+
+.a, .b {
+    height: 90vh;
+}
+
+.a .list-1 {
+    background: #fff;
+    position: absolute;
+    padding-left: 10px;
+    border: 2px solid #ccc;
+    border-radius: 4px;
+    overflow: auto;
+    height: 475px;
+    width: 270px;
+    top: 45%;
+    left: 2.5%;
+    border-color: #56B4D3;
+    box-shadow: 0 0 5px #56B4D3;
+}
+
+.b .list-2 {
+    background: #fff;
+    position: absolute;
+    padding-left: 10px;
+    border: 2px solid #ccc;
+    border-radius: 4px;
+    overflow: auto;
+    height: 475px;
+    width: 270px;
+    top: 45%;
+    left: 64%;
+    border-color: #56B4D3;
+    box-shadow: 0 0 5px #56B4D3;
+}
+
+.convert{
+    position: absolute;
+    line-height: 16px;
+    float: right;
+    width: 170px;
+    height: 75px;
+    top: 22%;
+    left: 87.5%;
+}

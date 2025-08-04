@@ -1,0 +1,34 @@
+{% extends 'wallet/layout.html' %}
+{% load static %}
+{% block title %}Цели{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" type="text/css" href="{% static 'wallet/css/goals.css' %}">
+{% endblock %}
+
+{% block content %}
+<button class="btn goal" type="button" onclick="window.window_goals.showModal();">Новая цель</button>
+<dialog id="window_goals">
+    <form method="post" id="id_goals">
+        {% csrf_token %}
+        <table>
+            {{ goal_form.as_table }}
+        </table>
+        <button class="btn-base exit" type="button" onclick="window.window_goals.close();">Закрыть</button>
+        <button class="btn-base sub" type="submit">Добавить</button>
+    </form>
+</dialog>
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+<div class="list">
+    {% for goal in goals %}
+        <div class="container{% if goal.completeness %} done{% endif %}" id="{{goal.id}}">
+            <p>{{ goal.title }}</p>
+            <p>|</p>
+            <p>{{ goal.description }}</p>
+            <p>|</p>
+            <p>{{ goal.current_amount }}/{{ goal.result }} руб</p>
+            <button class="button delete-button">Удалить</button>
+        </div>
+    {% endfor %}
+</div>
+<script src="{% static 'wallet/js/goals.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends 'wallet/layout.html' %}
+{% load static %}
+{% block title %}Обо мне{% endblock %}
+{% block extra_head %}
+    <link rel="stylesheet" type="text/css" href="{% static 'wallet/css/about.css' %}">
+{% endblock %}
+{% block content %}
+<script>
+var earn=JSON.parse('{{amount_earnings_12month|escapejs}}');var earn_keys=Object.keys(earn);var earn_values=Object.values(earn);var spend=JSON.parse('{{amount_spendings_12month|escapejs}}');var spend_keys=Object.keys(spend);var spend_values=Object.values(spend);
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.2.1/dist/chart.umd.min.js"></script>
+<div class="container">
+    <canvas id="earn"></canvas>
+    <canvas id="spend"></canvas>
+</div>
+<div class="container-1">
+    <div class="content">
+        <p>Имя: <b>{{profile_name}}</b></p>
+        <p>Доходы за текущий месяц: <b>{{amount_earning_month|stringformat:"s"|default_if_none:"0.00"}}</b> руб. Это составляет <b>{{average_earning|floatformat:2|default_if_none:"0.00"}}%</b> от среднемесячного дохода.</p>
+        <p>Расходы за текущий месяц: <b>{{amount_spending_month|stringformat:"s"|default_if_none:"0.00"}}</b> руб. Это составляет <b>{{average_spending|floatformat:2|default_if_none:"0.00"}}%</b> от среднемесячных расходов.</p>
+        <p>Доходы за последние 12 месяцев: <b>{{total_earning|stringformat:"s"|default_if_none:"0.00"}}</b> руб</p>
+        <p>Расходы за последние 12 месяцев: <b>{{total_spending|stringformat:"s"|default_if_none:"0.00"}}</b> руб</p>
+        <p>Обязательные расходы составляют <b>{{obligatory_amount|floatformat:2|default_if_none:"0.00"}}%</b> от всех трат за 12 месяцев. Другие расходы составляют <b>{{desirable_amount|floatformat:2|default_if_none:"0.00"}}%</b>.</p>
+        <p></p>
+        {% if cost_categories.items or income_categories.items %}
+            <div class="container-2" style="display:flex;">
+                {% if cost_categories.items %}
+                    <div style="flex:1;">
+                        <p>Расходы за год:</p>
+                        {% for category, cost in cost_categories.items %}
+                            <li>{{ category }}: <b>{{ cost|stringformat:"s"|default_if_none:"0.00" }}</b> руб</li>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+                {% if income_categories.items %}
+                    <div style="flex:1;">
+                        <p>Доходы за год:</p>
+                        {% for category, cost in income_categories.items %}
+                            <li>{{ category }}: <b>{{ cost|stringformat:"s"|default_if_none:"0.00" }}</b> руб</li>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+        {% endif %}
+        {% if ratio_spend_earn < 1 %}
+            <p>Ваши траты за предыдущий месяц <b>превышают</b> доходы.
+                {% if desirable_spendings_month.items %}
+                    Вам стоит снизить ваши расходы. Например следущие: {% for list, cost in desirable_spendings_month.items %} <li>{{list}}: <b>{{cost|stringformat:"s"}}</b> руб</li> {% endfor %}</p>
+                {% else %}
+                    Можно начать с уменьшения расходов на ненужные вещи. Также можно попробовать найти дополнительные источники дохода, например, подработку или продажу ненужных вещей.
+                {% endif %}
+        {% else %}
+            {% if ratio_spend_earn != None %}
+                <p>Вы тратите меньше, чем зарабатываете - это хороший показатель.</p>
+            {% endif %}
+        {% endif %}
+        {% if ratio_spend_earn > 2 %}
+            <p>Вы зарабатываете в несколько раз больше, чем тратите. Это означает, что вы можете положить до <b>{{ earning_month|stringformat:"s" }}</b> рублей на свой сберегательный счёт и с легкостью сохранять свои накопления.</p>
+        {% endif %}
+    </div>
+</div>
+<div id="gato"></div>
+<script src="{% static 'wallet/js/about.js' %}"></script>
+{% endblock %}

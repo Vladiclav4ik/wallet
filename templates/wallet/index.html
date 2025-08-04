@@ -1,0 +1,70 @@
+{% extends 'wallet/layout.html' %}
+{% load static %}
+{% block title %}Главная{% endblock %}
+{% block extra_head %}
+    <link rel="stylesheet" type="text/css" href="{% static 'wallet/css/index.css' %}">
+{% endblock %}
+{% block content %}
+<div class="qwe">
+    <div class="ind">
+        <button class="btn btn-index 1" type="button" onclick="window.spending.showModal();">Расходы</button>
+        <button class="btn btn-index 2" type="button" onclick="window.earning.showModal();">Доходы</button>
+    </div>
+    <dialog id="spending">
+        <form method="post" id="id_spend">
+            {% csrf_token %}
+            <table>
+                {{ SpendingForm.as_table }}
+            </table>
+            <button class="btn-base exit" type="button" onclick="window.spending.close();">Закрыть</button>
+            <button class="btn-base sub" type="submit">Добавить</button>
+        </form>
+    </dialog>
+    <dialog id="earning">
+        <form method="post" id="id_earn">
+        {% csrf_token %}
+        <table>
+            {{EarningForm.as_table}}
+        </table>
+        <button class="btn-base exit" type="button" onclick="window.earning.close();">Закрыть</button>
+        <button class="btn-base sub" type="submit">Добавить</button>
+        </form>
+    </dialog>
+    <div class="money-container" style="height: 100px; width: 275px;" >{{ money }}</div>
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+<script>
+var earn_month=JSON.parse("{{amount_earnings_month | escapejs}}"),earn_keys=Object.keys(earn_month),earn_values=Object.values(earn_month),spend_month=JSON.parse("{{amount_spendings_month | escapejs}}"),spend_keys=Object.keys(spend_month),spend_values=Object.values(spend_month),earn_year=JSON.parse("{{amount_earnings_year | escapejs}}"),earn_keys_12=Object.keys(earn_year),earn_values_12=Object.values(earn_year),spend_year=JSON.parse("{{amount_spendings_year | escapejs}}"),spend_keys_12=Object.keys(spend_year),spend_values_12=Object.values(spend_year);let keys_e=earn_keys,values_e=earn_values,keys_s=spend_keys,values_s=spend_values,isConverted=!1;function Convert(){var e=document.getElementById("spend_list"),s=document.getElementById("earn_list");isConverted?(keys_e=earn_keys,values_e=earn_values,keys_s=spend_keys,values_s=spend_values,e.innerHTML="{% for list in spendings_month %}<p>{{list.category}}</p><p>{{list.description}}</p><p>{{list.operation}} рублей</p><p>{{list.start_time}}</p><p>--------------------</p>{% endfor %}",s.innerHTML="{% for list in earnings_month %}<p>{{list.category}}</p><p>{{list.description}}</p><p>{{list.operation}} рублей</p><p>{{list.start_time}}</p><p>--------------------</p>{% endfor %}"):(keys_e=earn_keys_12,values_e=earn_values_12,keys_s=spend_keys_12,values_s=spend_values_12,e.innerHTML="{% for list in spendings_year %}<p>{{list.category}}</p><p>{{list.description}}</p><p>{{list.operation}} рублей</p><p>{{list.start_time}}</p><p>--------------------</p>{% endfor %}",s.innerHTML="{% for list in earnings_year %}<p>{{list.category}}</p><p>{{list.description}}</p><p>{{list.operation}} рублей</p><p>{{list.start_time}}</p><p>--------------------</p>{% endfor %}"),isConverted=!isConverted,earn_chart.data.labels=keys_e,earn_chart.data.datasets[0].data=values_e,earn_chart.update(),spend_chart.data.labels=keys_s,spend_chart.data.datasets[0].data=values_s,spend_chart.update(),document.querySelector(".convert").innerHTML=isConverted?"Вывести за месяц":"Вывести за год"}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.2.1/dist/chart.umd.min.js"></script>
+    <div class="chart">
+        <div class="a">
+            <canvas id="earn" weight="350" height="350"></canvas>
+            <div class="list-1" id="earn_list">
+                {% for list in earnings_month %}
+                    <p>{{list.category}}</p>
+                    <p>{{list.description}}</p>
+                    <p>{{list.operation}} рублей</p>
+                    <p>{{list.start_time}}</p>
+                    <p>--------------------</p>
+                {% endfor %}
+            </div>
+        </div>
+        <div class="b">
+            <canvas id="spend" weight="350" height="350"></canvas>
+            <div class="list-2" id="spend_list">
+                {% for list in spendings_month %}
+                    <p>{{list.category}}</p>
+                    <p>{{list.description}}</p>
+                    <p>{{list.operation}} рублей</p>
+                    <p>{{list.start_time}}</p>
+                    <p>--------------------</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+<button class="btn convert" type="button" onclick="Convert()">Вывести за год</button>
+
+</div>
+<script src="{% static 'wallet/js/index.js' %}"></script>
+{% endblock %}

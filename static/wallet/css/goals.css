@@ -1,0 +1,141 @@
+body {
+    background: #E8EAED;
+}
+
+.list{
+    overflow: auto;
+    background: #E8EAED;
+    position: absolute;
+    padding-left: 10px;
+    height: 90vh;
+    width: 80vw;
+    bottom: 0;
+}
+
+.goal{
+    position: absolute;
+    left: 55%;
+    top: 2%;
+}
+
+dialog {
+    border-radius: 10px;
+    position: fixed;
+    top: 30%;
+    left: 35%;
+    transform: translate(-50%, -50%);
+    background-color: #cfcfcfe1;
+    border: 1px solid #545454;
+    padding: 20px;
+}
+
+dialog button {
+    margin-top: 15px;
+    display: sticky;
+    outline: none;
+    color: black;
+    box-shadow: 0 0 0 0;
+    width: 170px;
+    height: 60px;
+    line-height: 46px;
+    background-color: #56B4D3;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.4s ease-in-out;
+    transition: transform .4s ease;
+}
+
+dialog button:hover {
+    background-color: #3b7a8f;
+    text-decoration: none;
+    transform: scale(1.05);
+}
+
+dialog table {
+    margin-top: 10px;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+dialog th {
+    padding: 8px;
+}
+
+dialog td {
+    padding: 8px;
+}
+
+dialog table input,
+dialog table select,
+dialog table textarea {
+    width: 100%;
+    padding: 4px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+dialog table input:focus,
+dialog table select:focus,
+dialog table textarea:focus {
+    outline: none;
+    border-color: #56B4D3;
+    box-shadow: 0 0 5px #56B4D3;
+}
+
+#window_goals .exit {
+    float: left;
+}
+
+#window_goals .sub {
+    float: right;
+}
+
+.list .container {
+    width: 75%;
+    height: 100px;
+    margin: 20px auto 10px;
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-color: #de3535;
+}
+
+.list .container.done {
+    border: 1px solid #ccc;
+    border-color: #39a344;
+}
+
+.list .container .button {
+    margin-left: auto;
+    padding: 10px 20px;
+    background-color: #56B4D3;;
+    color: white;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.4s ease-in-out;
+    transition: transform .4s ease;
+}
+.list .container .button:hover {
+    background-color: #3b7a8f;
+    text-decoration: none;
+    transform: scale(1.05);
+}
+.list .container p {
+    text-align: center;
+    display: inline-block;
+    margin-right: 30px;
+    font-size: 24px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+textarea {
+  resize: none;
+}
